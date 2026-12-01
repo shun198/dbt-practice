@@ -22,9 +22,24 @@ clean-targets: [target, dbt_packages]
 models:
   dbt_practice:
     schema: dbt_dev
+    daily_event_totals:
+      +enabled: "{{ target.name == 'ddia' }}"
+    practice_event_rejections:
+      +enabled: "{{ target.name == 'ddia' }}"
 # elementaryモデルのテーブルがelementaryスキーマに作成される
   elementary:
     +schema: elementary
+
+seeds:
+  dbt_practice:
+    practice_events:
+      +enabled: "{{ target.name == 'ddia' }}"
+      +column_types:
+        event_id: text
+        account_id: text
+        event_date: date
+        ingested_at: timestamp
+        event_amount: integer
 
 # dbt1.8以降から必須
 flags:

@@ -1,5 +1,9 @@
 # dbt-practice
 
+## DDIA のバッチ再計算を試す
+
+イベント到着の遅れを含む日次集計の実験は、[再計算の手順](docs/ddia11-incremental-recomputation.md)を参照してください。
+
 ## プロジェクトの立ち上げ方
 
 以下のコマンドで Postgres 用のコンテナを立ち上げてください

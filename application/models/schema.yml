@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: daily_event_totals
+    columns:
+      - name: account_id
+        tests:
+          - not_null
+      - name: event_date
+        tests:
+          - not_null
+      - name: event_count
+        tests:
+          - not_null
+      - name: total_amount
+        tests:
+          - not_null
+  - name: practice_event_rejections
+    columns:
+      - name: rejection_reason
+        tests:
+          - not_null

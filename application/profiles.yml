@@ -9,6 +9,15 @@ dbt_practice:
       threads: 1
       type: postgres
       user: postgres
+    ddia:
+      dbname: postgres
+      host: localhost
+      pass: postgres
+      port: "{{ env_var('DBT_PRACTICE_PORT', '55432') | int }}"
+      schema: dbt_dev
+      threads: 1
+      type: postgres
+      user: postgres
   target: dev
 elementary:
   outputs:
